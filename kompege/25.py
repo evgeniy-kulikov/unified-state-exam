@@ -3,7 +3,8 @@
 315 
 1867 2588 2590 2594 3376 4335 4739 4741 5224 5642 5736 6095 6210 6276 8481 8511 8960 8696 9076 9170
 10725 11249 11672 12477 12932 17536 17564 17642 11814 19255
-21909 23207 23282 23382 23569 23763 28944
+21909 23207 23282 23382 23569 23763 26557 27635 28944 29355 
+31130 31134 31161 31231 31369 
 """
 
 
@@ -35,11 +36,11 @@ for n in range(326496, 649632):
 """
 
 
-
+""" Взято на мой курс """
 # 1867 Основная волна 2021 (Уровень: Базовый)
 def dv(n):
     r = set()
-    for i in range(9, int(n**0.5 + 1)):
+    for i in range(9, int(n**0.5 + 1)):  # число, оканчивающееся на 8, при этом этот делитель не равен 8
         if not n % i:
             r |= {i, n // i}
     return r
@@ -170,7 +171,7 @@ for n in range(960_000, 10**6):
 """
 
 
-
+""" Взято на мой курс """
 # 5224 (Уровень: Средний)
 from fnmatch import *
 for n in range(10**5):  # int((10**10)**0.5) == 10**5
@@ -240,17 +241,30 @@ for n in range(10**9, 10**10):
 """
 
 
-# 6095 /dev/inf 02.2023 (Уровень: Базовый) 🌶️
+
+# 6095 /dev/inf 02.2023 (Уровень: Базовый) 🌶️🌶️🌶️
+from fnmatch import fnmatch
+# Маска кончается на 7424 — такие числа идут с шагом 10 000, перебираем только их.
+for n in range(7424, 10 ** 8 + 1, 10_000):
+    if fnmatch(str(n), '*15*7424'):
+        ls = []
+        for d in (111, 113, 127):
+            if not n % d:
+                ls.append(d)
+        if len(ls) == 1:  # ровно на одно
+            print(n, n // ls[0])
+
+# variant (формируем только числа из маски)
 res = set()  # когда i==k получаютя дубли
 alf = [[''], [*map(str, range(10))], [*map(str, range(10, 100))]]
 for a in range(3):
-    for b in range(3-a):
-        num = [f'{i}15{k}7424' for i in alf[a] for k in alf[b]]
+    for b in range(3 - a):
+        num = [f'{i}15{k}7424' for i in alf[a] for k in alf[b]]  # когда i==k получаютя дубли
         for i in num:
-            r = [not int(i)%k for k in (111,113,127)]
+            r = [not int(i) % k for k in (111,113,127)]
             if sum(r) == 1:
-                res |= {(int(i), (111,113,127)[r.index(1)])}
-[print(i[0], i[0]//i[1]) for i in sorted(res)]
+                res |= {(int(i), (111,113,127)[r.index(True)])}
+[print(n, n // d) for n, d in sorted(res)]
 """
 1587424 14048
 15147424 134048
@@ -261,6 +275,7 @@ for a in range(3):
 """
 
 
+""" Взято на мой курс """
 # 6210 (Уровень: Средний)
 from fnmatch import *
 def dv(n):
@@ -270,10 +285,10 @@ def dv(n):
             r |= {i, n//i}
     return r
 
-for n in range(0, 10**7, 53):
+for n in range(53, 10**7, 53):
     if fnmatch(str(n), '*2?2*') and str(n) == str(n)[::-1]:
         r = dv(n)
-        if r and len(r) > 30:
+        if len(r) > 30:
             print(n, sum(r))
 """
 212212 508032
@@ -474,15 +489,15 @@ for n in range(0, 8 * 10**9, 9627):
 """
 
 
-
+""" Взято на мой курс """
 # 11672 (Уровень: Базовый)
 from fnmatch import *
-for n in range(0, 10**10, 21025):
-    even = sum(i in '02468' for i in str(n))
-    odd = sum(i in '13579' for i in str(n))
+for n in range(21025, 10**10, 21025):
     if fnmatch(str(n), '12*34?5'):
+        even = sum(i in '02468' for i in str(n))
+        odd = sum(i in '13579' for i in str(n))
         if even == odd:
-            print(n, n//21025)
+            print(n, n // 21025)
 
 # Variant
 from itertools import  *
@@ -686,23 +701,33 @@ for n in range(500_000, 10**10):
 
 
 # 23207 Основная волна 10.06.25(Уровень: Средний)
+from itertools import combinations
 def f(n):
-    res = []
     for i in range(2, int(n**0.5 + 1)):
-        while not n % i:
-            res.append(i)
-            n //= i
-    if n > 1:
-        res.append(n)
-    return res
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]  # само число простое
+# def f(n):  # вариант
+#     d = [n]
+#     for i in range(2, int(n**0.5 + 1)):
+#         while not n % i:
+#             d.append(i)
+#             n //= i
+#     if n:  # само число простое
+#         d.append(n)
+#     return d
 
 c = 5
 for n in range(1_324_728, 10**10):
-    d = f(n)
-    if len(d) == 2:
-        if all(i.count('5')==1 for i in map(str, d)):
-            print(n, max(d))
-            c -= 1
+    m = f(n)
+    if len(m):  # только из состава простых множителей числа, или достаточно одного ???
+        m = [i for i in m if str(i).count('5') == 1]
+        if len(m) > 1:
+            for a, b in combinations(m, 2):
+                if a * b == n:
+                    print(n, max(a, b))
+                    c -= 1
+                    break
     if not c:
         break
 """
@@ -716,23 +741,18 @@ for n in range(1_324_728, 10**10):
 
 
 # 23282 Основная волна 11.06.25 (Уровень: Средний)
-def dv(n):
-    r = set()
+def f(n):
     for i in range(2, int(n**0.5 + 1)):
         if not n % i:
-            r |= {i, n // i}
-    return r
-
-def spl(n):
-    return all(n % i for i in range(2, int(n**0.5) + 1))
+            return [i] + f(n // i)
+    return [n]
 
 c = 5
-for n in range(5_400_000, 10**10):
-    r = dv(n)
-    res = [i for i in r if spl(i)]
-    if res:  # if len(res) > 1
-        m = min(res) + max(res)
-        if str(m) == str(m)[::-1] and m > 60_000:
+for n in range(5_400_001, 10**10):
+    m = f(n)
+    if len(m) > 1:
+        m = min(m) + max(m)
+        if m > 60_000 and str(m) == str(m)[::-1]:
             print(n, m)
             c -= 1
     if not c:
@@ -793,29 +813,24 @@ for n in range( 6_651_220, 10**10):
 
 
 # 23569 Пересдача 03.07.25 (Уровень: Средний)
-def dv(n):
-    r = set()
+from itertools import combinations
+def f(n):
     for i in range(2, int(n**0.5 + 1)):
         if not n % i:
-            r |= {i, n // i}
-    return r
-
-def smpl(n):
-    for i in range(2, int(n**0.5 +1 )):
-        if not n % i:
-            return False
-    return True
+            return [i] + f(n // i)
+    return [n]
 
 c = 5
-for n in range(6_086_055, 10**10):
-    r = dv(n)
-    res = [i for i in r if smpl(i)]
-    res = [i for i in res if str(i).count('6') == 1]
-    if res:
-        m = min(res) * max(res)
-        if m == n:
-            c -= 1
-            print(n, max(res))
+for n in range(6_086_056, 10**10):
+    m = f(n)
+    if len(m):  # только из состава простых множителей числа, или достаточно одного ???
+        m = [i for i in m if str(i).count('6') == 1]
+        if len(m) > 1:
+            for a, b in combinations(m, 2):
+                if a * b == n:
+                    print(n, max(a, b))
+                    c -= 1
+                    break
     if not c:
         break
 """
@@ -849,6 +864,46 @@ for n in range(800_001, 10**10):
 """
 
 
+# 26557 Апробация 14.05.26(Уровень: Базовый)
+def f(n):
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]  # само число простое
+
+c = 5
+for n in range(7_800_001, 10**10):
+    if not c: break
+    m = set(f(n))  # различных простых делителей ❗❗❗
+    if len(m):
+        d = min(m) + max(m)
+        if d % 100 == 63 and not d % len(m):
+            print(n, d)
+            c -= 1
+"""
+7800610 780063
+7801042 8463
+7801312 1863
+7801916 8163
+7802032 69663
+"""
+
+
+# 27635 Апробация 04.03.26(Уровень: Базовый)
+from fnmatch import fnmatch
+for n in range(171, 20_000_000, 171):
+    if fnmatch(str(n), '1*23??56'):
+        print(n, n // 171)
+"""
+1237356 7236
+10231956 59836
+12232656 71536
+14233356 83236
+16234056 94936
+18234756 106636
+"""
+
+
 # 28944 ЕГКР 18.04.26 (Уровень: Базовый)
 # раздожить число на простые множители ✅
 def mul(n):
@@ -875,4 +930,161 @@ for n in range(8_996_452, 10**10):
 9006149 38653
 9012167 3853
 9012373 23531
+"""
+
+
+# 29355 Открытый вариант 2026(Уровень: Базовый)
+from fnmatch import fnmatch
+for n in range(9874, 10**10, 9874):
+    if fnmatch(str(n), '89*6?7?9?'):
+        print(n, n // 9874)
+"""
+8901677598 901527
+8905627198 901927
+8912617990 902635
+8941667298 905577
+8952607690 906685
+8970607992 908508
+8988647790 910335
+"""
+
+
+
+# 31130 Основная волна 18.06.26(Уровень: Средний)
+from itertools import combinations
+def f(n):
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]
+
+c = 5
+for n in range(2_626_695_891, 10**10):
+    if not c: break
+    m = f(n)
+    m = [i for i in m if str(i).count('67') == 1]
+    if m:
+        for a, b, in combinations(m, 2):
+            if a * b == n:
+                print(n, min(a, b))
+                c -= 1
+"""
+2626696861 6793
+2626700987 1567
+2626704089 167
+2626711691 2267
+2626713493 67
+"""
+
+
+
+# 31134 Основная волна 18.06.26(Уровень: Средний)
+def f(n):
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]
+
+c = 5
+for n in range(8_007_494_155, 10**10):
+    if not c: break
+    m = f(n)
+    if m:
+        m = min(m) + max(m)
+        if m > 80_000 and len(f(m)) == 1 and str(m).count('567') == 1:
+            print(n, m)
+            c -= 1
+"""
+8007495062 615679
+8007495772 5671033
+8007531302 856789
+8007532410 5679103
+8007559070 1567039
+"""
+
+
+
+# 31161 Основная волна 19.06.26(Уровень: Средний)
+def f(n):
+    """ разложить число на простые множители (делители) """
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]
+
+def smpl(n):
+    return all(n % i for i in range(2, int(n**0.5 + 1)))
+
+c = 5
+for n in range(8_117_600_757, 10**10):
+    d = f(n)
+    m = max(d) - min(d)
+    # if m and smpl(m) and str(m).count('1') >= 4:
+    if m and len(f(m)) == 1 and str(m).count('1') >= 4:  # простое число через f(n)
+        print(n, m)
+        c -= 1
+    if not c:
+        break
+"""
+8117601578 1117817
+8117603854 11117
+8117607130 811760711
+8117608904 1014701111
+8117611292 111119
+"""
+
+
+# 31231 Резерв 22.06.26(Уровень: Средний)
+from itertools import combinations
+def f(n):
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]
+
+c = 5
+for n in range(1_104_285_718, 10**15):
+    if not c: break
+    m = f(n)
+    m = [i for i in m if str(i).count('16') == 1]
+    if len(m):
+        for a, b in combinations(m, 2):
+            if a * b == n:
+                print(n, min(a, b))
+                c -= 1
+                break
+"""
+1104293251 16691
+1104315547 1669
+1104332237 1669
+1104342251 1669
+1104352547 163
+"""
+
+
+# 31369 Пересдача 08.07.26(Уровень: Средний)
+from itertools import combinations
+def f(n):
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]
+
+c = 5
+for n in range(2_726_695_892, 10**12):
+    if not c: break
+    m = f(n)
+    m = [i for i in m if str(i).count('67') == 1]
+    if len(m):
+        for a, b in combinations(m, 2):
+            if a * b == n:
+                print(n, min(a, b))
+                c -= 1
+                break
+"""
+2726706667 6703
+2726714689 967
+2726723191 51767
+2726723341 16267
+2726730289 67
 """

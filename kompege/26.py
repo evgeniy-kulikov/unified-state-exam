@@ -1,10 +1,10 @@
 """ https://kompege.ru/task """
 """
-225 507 788 813 838 889 954 
-1079 1257 1304 1395 1868
+225 507 788 813 838 889 936 954 
+1079 1257 1304 1395 1868 1876
 2149 2362 2480 2612 2613 2614 2650 2651 2652 2686 3584 3664
-4115 4205(=7274) 4604(=4712) 4629 4660 4684 4712=(4604) 4938 5066 5228 5643 6759 6800 7096 7276 7855 8512 8663 8961 9756
-10107 10726 11681 11921 12113 12256 12495 13087 13394 15341 16390 17537 17565 17643 17687 17786 17881 18149 19256 19724 19752 19890
+4115 4205(=7274) 4604(=4712) 4629 4660 4684 4712=(4604) 4938 5066 5228 5643 6759 6800 7096 7276 7602 7855 8512 8663 8961 9756 9793
+10107 10726 11484 11681 11921 12113 12256 12495 13087 13292 13394 15341 16390 17537 17565 17643 17687 17786 17881 18149 19256 19724 19752 19890
 20815 21598 21719 21910(=21424) 22127 23175 23208 23259 23283 23383 23765 24897 25363 26624 27636 27779 28945
 30401 31131 31137 31162 31165 31232 31370 31520 
 """
@@ -51,12 +51,12 @@ print(res1, int(res2))  # 63792 600
 
 # 788 Джобс 30.11.2020 (Уровень: Средний)
 f = open('add/26/26_788.txt').readlines()
-D, E, N = map(int, f[0].split())
+D, E, _ = map(int, f[0].split())  # размер места на диске D / размер места на диске E
 data = [*map(int, f[1:])]
-dn = sorted([i for i in data if i > 500])
-en = sorted([i for i in data if i <= 500])
+disk_d = sorted([i for i in data if i > 500])
+disk_e = sorted([i for i in data if i <= 500])
 
-def fn(ls: list, n: int):
+def fn(ls: list, n: int):  # стратегия: сохранить как можно больше файлов
     sm = c = 0
     for i in range(len(ls)):
         if sm + ls[i] <= n:
@@ -69,9 +69,9 @@ def fn(ls: list, n: int):
         if sm + ls[i] <= n:
             return c, ls[i]
 
-d1, d2 = fn(dn, D)
-e1, e2 = fn(en, E)
-print(d1 + e1, d2 + e2)  # 13 1381
+sm_d, mx_d = fn(disk_d, D)
+sm_e, mx_e = fn(disk_e, E)
+print(sm_d + sm_e, mx_d + mx_e)  # 13 1381
 
 
 # 813 Джобс 07.12.2020(Уровень: Сложный) 🌶️🌶️🌶️
@@ -144,13 +144,14 @@ for i in range(len(d)):
 print(len(d1) + len(d2), sm)  # 113 9999
 
 
+
 # 936 Джобс 08.02.2021(Уровень: Сложный)
 # Тактика подразумевает добор максимально возможного последнего груза в рейс
 f = open('add/26/26_936.txt')
-N, S = map(int, next(f).split())
+_, S = map(int, next(f).split())
 data = sorted(map(int, f), reverse=True)
-cnt = last = 0
-while len(data):  # новый подход ✅✅✅
+cnt = last = 0  # кол-во рейсов / масса грузов перевезеных последним рейсом
+while data:  # 👍👍👍 новый подход ✅✅✅
     total = 0  # вес текущей сборки грузов
     rest = []  # грузы не взятые на борт (далее они станут новой "data")
     for el in data:
@@ -161,8 +162,7 @@ while len(data):  # новый подход ✅✅✅
     cnt += 1
     data = rest
     last = total  # фиксация веса текущей сборки
-print(cnt, last)
-
+print(cnt, last)  # 423 501
 
 
 
@@ -265,6 +265,24 @@ for r, s in d:
 
 
 
+# 1876 (Уровень: Базовый)
+f = open('add/26/26_1876.txt')
+next(f)
+d = dict()
+for i in f:
+    k, v = map(int, i.split())
+    d.setdefault(k, [])
+    d[k].append(v)
+d = [(k, v) for k, v in d.items()]
+d.sort(reverse=True)
+for row, seat in d:
+    seat.sort()
+    for a, b in zip(seat, seat[1:]):
+        if b - a == 3:
+            print(row, a + 1)  # 20164 63
+            exit()
+
+
 
 # 2149 (Уровень: Базовый)
 f = open('add/26/26_2149.txt').readlines()
@@ -320,7 +338,7 @@ for k, v in d.items():
 print(cnt, SM)  # 609 31303
 
 
-
+""" Взято на мой курс """
 # 2480 Сборник ЕГЭ Ушакова 2022(Уровень: Базовый)
 f = open('add/26/26_2480.txt').readlines()
 d = sorted([*map(int, i.split())] for i in f[1:])
@@ -783,6 +801,23 @@ print(last)
 
 
 
+# 7602 Досрочная волна 2023(Уровень: Средний)
+f = open('add/26/26_7602.txt')
+K = int(next(f))
+next(f)
+data = sorted([*map(int, i.split())] for i in f)
+cells = [0] * K
+cnt = last = 0
+for st, en in data:
+    for i in range(K):
+        if st > cells[i]:
+            cells[i] = en
+            cnt += 1
+            last = i + 1
+            break
+print(cnt, last)  # 586 3
+
+
 
 # 7855 Danov2304(Уровень: Базовый)
 # https://youtu.be/OxYJELQoqeI?start=8525
@@ -868,25 +903,40 @@ for b in bid:
 print(cnt,  sum(row_seat))  # 196 335
 
 
+
 # 9756 Основная волна 19.06.23(Уровень: Средний)
 f = open('add/26/26_9756.txt')
-N = int(f[0])
-d = [[*map(int, i.split())] for i in f[1:]]
+next(f)
+d = [[*map(int, i.split())] for i in f]
 d.sort(key=lambda x: x[1])
 # максимальное количество мероприятий
 res = [d[0]]
-for el in d[1:]:
-    st, en = el
+for st, en in d[1:]:
     if st >= res[-1][-1]:
         res.append((st, en))
-print(len(res), end=' ')
 # самое позднее время окончания последнего мероприятия
-for el in d[::-1]:
-    st, en = el
-    if st >= res[-2][0]:
-        print(en)
+for st, en in d[::-1]:
+    if st >= res[-2][0]:  # сравниваем с предпоследним мероприятием
+        print(len(res), en) # 16 1345
         break
-# 16 1345
+
+
+
+# 9793 Основная волна 20.06.23(Уровень: Средний)
+f = open('add/26/26_9793.txt')
+N = int(next(f))
+data = [[*map(int, i.split())] for i in f]  # время шлифовки / время окрашивания
+data = [[k[0] < k[1], k[0], k[1], i]  for i, k in enumerate(data, 1)]  # 1-шлиф 0-окраш / номер / время шлифовки / время окрашивания
+grind = [i for i in data if i[0]]
+grind.sort(key=lambda x: x[1])
+
+color = [i for i in data if not i[0]]
+color.sort(key=lambda x: -x[2])
+# print(grind[-1])  # [True, 5836, 6153, 895]
+# print(color[0])  # [False, 5972, 5651, 789]
+# визуальный выбор: время последней детали для шлифовки 5836,  а время последней детали для окраски 5651
+# >>> значит последняя деталь будет под шлифовку
+print(grind[-1][-1], len(grind) - 1)  # 895 488
 
 
 
@@ -927,6 +977,20 @@ for st, en in d[1:]:
         res.append(end - start)
         start, end = st, en
 print(sum(res),max(res))  # 38032 3014
+
+
+
+# 11484 (Уровень: Средний)
+f = open('add/26/26_11484.txt')
+next(f)
+data = [[*map(int, i.split())] for i in f]
+data.sort(key=lambda x: x[1])
+cnt = last = 0
+for st, en in data:
+    if last <= st:
+        cnt += 1
+        last = en
+print(cnt, data[0][1])  # 789 9
 
 
 
@@ -1040,6 +1104,16 @@ for st, en in data:
         last = max(last, st - res[-2][1])
 print(len(res), last)  # 16 52
 
+
+
+# 13292 (Уровень: Средний)   (🤔 очень туманное условие)
+f = open('add/26/26_13292.txt')
+_, K = map(int, next(f).split())  # K - сколько всего берем деталей
+d = sorted(map(int, f))[:K]
+# print(d[-1]) # 7943  # последняя деталь будет с нечетной длиной
+even = [i for i in d if not i % 2]  # по возрастанию
+odd = [i for i in d if i % 2][::-1]  # по убыванию
+print(len(even) + 1, sum(odd[:-1]))  # 415 1473503    ( +1 т.к.  нумерация идет с 1-цы)
 
 
 

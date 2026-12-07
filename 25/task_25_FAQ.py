@@ -131,17 +131,17 @@ print(set(prime(12)))  # {2, 3}
 
 
 # Разложить число на простые множители (множители ПРОСТЫЕ числа. Любое число можно разложить) ✅
-def mul(n):
+def f(n):
     d = []
     for i in range(2, int(n**0.5 + 1)):
         while not n % i:
             d.append(i)
             n //= i
-    if n > 1:
+    if n > 1:  # само число простое
         d.append(n)
     return d
 
-# variant (немного быстрее)
+# variant 1 (немного быстрее)
 def f(n):
     ml = []
     d = 2
@@ -150,9 +150,22 @@ def f(n):
             ml.append(d)
             n //= d
         d += 1
-    if n > 1:
+    if n:  # само число простое
         ml.append(n)
     return ml
+
+
+# variant 2 (коротко и быстро) 👍
+""" разложить число на простые множители (делители) """
+def f(n):  # найти простые множители числа
+    for i in range(2, int(n**0.5 + 1)):
+        if not n % i:
+            return [i] + f(n // i)
+    return [n]  # само число простое
+
+# variant 4
+
+
 
 
 
@@ -181,6 +194,7 @@ while b:
     a, b = b, a % b
 print(product // a)  # 15
 
+""" Наибольшее общее кратное """
 def nok(a, b):
     mult = a * b
     while b:
@@ -212,9 +226,11 @@ b = n - (n % dv) + dv
 print(b)  # 210
 print(b//15)  # 14
 
+
 # Поиск ближайшего ниже числа n кратное dv
 n = 200
 dv = 15
 b = n - (n % dv)
 print(b)  # 210
 print(b//15)  # 14
+
