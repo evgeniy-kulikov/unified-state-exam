@@ -1,10 +1,10 @@
 """ https://kompege.ru/task """
 """
 841 843 844 845 846 847 854 884
-1061 1136 1252 1349 2364 2575 2865 3970 8163 9788
+1061 1136 1252 1349 2364 2575 2865 3970 8163 8429 9788
 11281 11669 12251 12448 12928
 15336 17532 17560 19635 17638 17875 18958 19750
-22066 23565
+22066 23565 25358
 """
 
 
@@ -305,7 +305,7 @@ print([s for s in range(2, 38) if f(s, 4) and not f(s, 2)][0])  # 9
 def f(s, m):
     if s > 20:
         return not m % 2
-    if not mv:
+    if not m:
         return 0
     g = [f(s + 1, m - 1), f(s + 2, m - 1), f(s + 3, m - 1)]
     return any(g) if m % 2 else all(g)
@@ -419,6 +419,35 @@ print([i for i in range(1, 348) if f(i, 4) and not f(i, 2)][0])
 39
 38 110
 108
+"""
+
+
+# 8429 (Уровень: Средний) ✅👍✅ хорошее условие
+def f(a, b, m):
+    if a >= 40 or b >= 40:
+        return not m % 2
+    if not m:
+        return 0
+    g1 = [f(a + 1, b, m - 1), f(a + 2, b, m - 1), f(a + 3, b, m - 1)]
+    g2 = [f(a, b + 1, m - 1), f(a, b + 2, m - 1), f(a, b + 3, m - 1)]
+    if a == b:
+        g = g1 + g2
+    elif a > b:
+        g = [f(a, b * 2, m - 1)] + g1
+    else:
+        g = [f(a * 2, b, m - 1)] + g2
+    if m % 2:
+        return any(g)
+    return all(g)
+
+print([a+b for a in range(1, 40) for b in range(1, 40) if f(a, b, 1)][0])
+g = [s for s in range(1, 40) if not f(11, s, 1) and f(11, s, 3)]
+print(g[0], g[-1])
+print(*[s for s in range(1, 40) if not f(31, s, 2) and f(31, s, 4)])
+"""
+38
+22 35
+16
 """
 
 
@@ -755,5 +784,26 @@ print([s for s in range(16, 200) if f(s, 4) and not f(s, 2)][0])
 48
 51 52
 54
+"""
+
+
+# 25358 ЕГКР 13.12.25(Уровень: Базовый)
+def f(a, m):
+    if a >= 125:
+        return not m % 2
+    if not m:
+        return 0
+    g = [f(a+2, m-1), f(a+4, m-1), f(a*2, m-1)]
+    if m % 2:
+        return any(g)
+    return all(g)
+
+print([s for s in range(1, 125) if f(s, 2)][0])
+print(*[s for s in range(1, 125) if not f(s, 1) and f(s, 3)][:2])
+print([s for s in range(1, 125) if not f(s, 2) and f(s, 4)][0])
+"""
+61
+31 57
+55
 """
 

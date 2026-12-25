@@ -8,7 +8,6 @@
 
 
 
-
 # 926 Джобс 08.02.2021 (Уровень: Сложный) 🌶️
 n = 7**500 + 7**200 - 7**50
 for i in range(1000, 0, -1):
@@ -219,6 +218,14 @@ for x in printable[:27][::-1]:
     if not n % 26:
         print(n//26)  # 1213206
         break
+# variant
+for x in range(26, -1, -1):
+    a = sum(k * 27**i for i, k in enumerate([4,2,0,3,2,1])) + x * 27**2
+    b = sum(k * 27**i for i, k in enumerate([8,7,0,5,3,1])) + x * 27**2
+    if not (a + b) % 26:
+        print((a + b) // 26)  # 1213206
+        break
+
 
 
 # 17527 Основная волна 07.06.24 (Уровень: Базовый)

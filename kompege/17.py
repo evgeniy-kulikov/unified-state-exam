@@ -1,8 +1,8 @@
 """ https://kompege.ru/task """
 """
-1997 2491 4414 4417 4677 5491 6605 6696 6954 7718 8475 8611 9748
+1997 2491 4414 4417 4677 5491 6605 6024 6696 6954 7718 8427 8475 8611 9748
 11236 11949 13088 16328 16383 17530 17636 19249
-23276 27629 31363
+23276 25356 27629 31363
 """
 
 """
@@ -102,6 +102,17 @@ for a, b in zip(f, f[1:]):
 print(c, S)  # 938 98327944
 
 
+# 6024 ФИПИ 03.02.23(Уровень: Базовый)
+d = [*map(int, open('17.txt'))]
+Q = max(i for i in d if str(i)[-2:]=='12')
+res = []
+for a, b in zip(d, d[1:]):
+    if sum([str(a)[-2:]=='12', str(b)[-2:]=='12']) == 1:
+        if (a + b)**2 < Q**2:
+            res.append(a + b)
+print(len(res), max(res))  # 114 89033
+
+
 # 6696 (Уровень: Базовый)
 # https://stepik.org/lesson/1038775/step/4?unit=1062778
 f = [*map(int, open('add/17/17_6696.txt'))]
@@ -125,6 +136,18 @@ for i in range(len(d) - 1):  # 👍 перебор всех чисел
             c += 1
             mx = max(mx, a + b)
 print(c, mx)  # 120400 19971
+
+
+# 8427 (Уровень: Средний)
+d = [*map(int, open('add/17/17_8427.txt'))]
+mn = min(i for i in d if 100 <= i < 1000 and i % 10 == 3)
+cnt = res = 0
+for a, b in zip(d, d[1:]):
+    if sum(1000 <= i < 10_000 for i in (a, b)) == 1:
+        if not (a**2 + b**2) % mn:
+            cnt += 1
+            res = max(res, a**2 + b**2)
+print(cnt, res)
 
 
 # 8475 (Уровень: Средний)
@@ -302,6 +325,17 @@ for i in range(len(d) - 2):
             c += 1
             sm = max(sm, sum(ls))
 print(c, sm)  # 6315 84523
+
+
+# 25356 ЕГКР 13.12.25(Уровень: Базовый)
+f = [*map(int, open('add/17/17_25356.txt'))]
+cnt = sm = 0
+MX = max(i for i in f if str(i)[-2:] == '30')
+for a, b, c in zip(f, f[1:], f[2:]):
+    if all(len(str(abs(i)))!=4 for i in (a,b,c)):
+        cnt += a+b+c > MX
+        sm = max(sm, a+b+c)
+print(cnt, sm)  # 1032 285423
 
 
 # 27629 Апробация 04.03.26 (Уровень: Базовый)

@@ -2,7 +2,8 @@
 # task 13 бывшее 23 задание до 2027
 """
 1063 1254 1351 2340 2342 2714 3032 3084 4488 4489 4494 4499 4500 4502 5443 5494 5552 6635 7011 7347 8585 9376
-11240 11953 12475 13099 14419 19253 19487 24804 27130 27311
+11240 11953 12475 13099 14419 15338 19253 19487 21420 23380 23761 25360 24804 27130 27312 27633
+31159 31229
 """
 
 
@@ -59,6 +60,9 @@ def f(a, b, c=0):
 print(f(11, 29))  # 3861
 
 
+
+
+""" Взято на мой курс """
 # 2340 (Уровень: Средний)
 def f(a, b):
     if a == b:
@@ -67,7 +71,7 @@ def f(a, b):
         return 0
     return f(a + 2, b) + f(a + 4, b) + f(a + 5, b)
 
-for n in range(32, 100):
+for n in range(32, 100):  # смотрим числа больше 31
     if f(31, n) == 1001:
         print(n)  # 56
         break
@@ -225,13 +229,14 @@ print(res)
 
 
 
+""" Взято на мой курс """
 # 5443 Джобс 21.12.22 (Уровень: Средний)
 def f(st, en, w=''):
     if st > en:
         return 0
-    if st == en and all(i in w for i in 'abc'):
+    if st == en and all(i in w for i in '123'):
         return 1
-    return f(st+1, en, w+'a') + f(st+2, en, w+'b') + f(st*2, en, w+'c')
+    return f(st+1, en, w+'1') + f(st+2, en, w+'2') + f(st*2, en, w+'3')
 print(f(3, 25))  # 15092
 
 
@@ -293,6 +298,7 @@ print(len(res))  # 2224
 
 
 
+""" Взято на мой курс """
 # 7011 (Уровень: Средний)
 def f(a, b, s=''):
     if a > b or a == 28 or 'BACA' in s:
@@ -303,6 +309,8 @@ def f(a, b, s=''):
 print(f(2, 40))  # 27609
 
 
+
+""" Взято на мой курс """
 # 8585 (Уровень: Базовый)
 def f(a, b, c=0):
     c += a==25
@@ -340,6 +348,7 @@ print(f(2, 64))  # 55
 
 
 
+""" Взято на мой курс """
 # 11953 (Уровень: Средний)
 from functools import lru_cache
 @lru_cache(None)
@@ -402,6 +411,16 @@ print(f(26, 3))  # 34749
 
 
 
+# 15338 Досрочная волна 2024(Уровень: Базовый)
+def f(st, en, c=0):
+    c += st in (8, 10)
+    if st > en: return 0
+    if st == en and c == 2: return 1
+    return f(st + 1, en, c) + f(st * 2, en, c)
+print(f(4, 15))  # 2
+
+
+""" Взято на мой курс """
 # 14419 (Уровень: Средний)
 def f(a, b, d):
     if a == b:
@@ -437,6 +456,47 @@ def f(st, en, w=0):
     return f(st+2, en, w) + f(st+3, en, w) + f(st*2, en, w)
 
 print(f(8, 35))  # 786
+
+
+# 23380 Резервный день 19.06.25(Уровень: Базовый)
+def f(st, en, c=0):
+    c += st == 7
+    if st > en or st == 10: return 0
+    if st == en and c: return 1
+    return f(st + 1, en, c) + f(st + 2, en, c) + f(st * 2, en, c)
+print(f(3, 20))  # 792
+
+
+# 21420 Досрочная волна 2024(Уровень: Базовый)
+from functools import lru_cache
+@lru_cache()
+def f(st, en, c=0):
+    c += st in (13, 15)
+    if st > en or st == 35: return 0
+    if st == en and c==2: return 1
+    return f(st + 1, en, c) + f(st + 2, en, c) + f(st * 2, en, c)
+print(f(7, 51))  # 174034068
+
+
+# 23761 Демоверсия 2026(Уровень: Базовый)
+def f(st, en, c=0):
+    c += st == 13
+    if st < en or st == 7: return 0
+    if st == en and c: return 1
+    return f(st - 1, en, c) + f(st - 4, en, c) + f(st // 3, en, c)
+print(f(19, 2))  # 68
+
+
+""" Взято на мой курс """
+# 25360 ЕГКР 13.12.25 (Уровень: Базовый)
+def fn(a, b):
+    if a < b or a == 36:
+        return 0
+    if a == b:
+        return 1
+    return fn(a - 3, b) + fn(a - 6, b) + fn(a // 2, b)
+print(fn(86, 53) * fn(53, 12))  # 144
+
 
 
 # 24804 (Уровень: Средний)
@@ -604,5 +664,53 @@ def f(a, b, c=0):
     return f(a-2, b, c) + f(a-3, b, c) + f(a//5, b, c)
 
 print(f(63, 3))  # 4715761  (подождать расчёт)
+
+
+
+""" Взято на мой курс """
+# 27312 (Уровень: Средний)
+def fn(a, b, c=0):
+    c += a in (48, 61)
+    if a < b or c > 1:
+        return 0
+    if a == b and c == 1:
+        return 1
+    return fn(a - 1, b, c) + fn(a // 2, b, c) + fn(a // 3, b, c)
+print(fn(106, 6))  # 4128
+
+
+
+""" Взято на мой курс """
+# 27633 Апробация 04.03.26 (Уровень: Базовый)
+def fn(a, b):
+    if a < b:
+        return 0
+    if a == b:
+        return 1
+    return fn(a - 1, b) + fn(a // 2, b)
+print(fn(40, 17) * fn(17, 6))  # 56
+
+
+# 31159 Основная волна 19.06.26(Уровень: Средний)
+def f(st, en):
+    if st > en: return 0
+    if st == en: return 1
+    if str(st).count('1'):
+        return f(st + 1, en) + f(int(str(st).replace('1', '2')), en)
+    return f(st + 1, en)
+print(f(11, 92))  # 1408
+
+
+# 31229 Резерв 22.06.26(Уровень: Средний)
+def f(st, en):
+    if st > en: return 0
+    if st == en: return 1
+    if str(st).count('1'):
+        return f(st + 1, en) + f(int(str(st).replace('1', '3')), en)
+    return f(st + 1, en)
+print(f(10, 84))  # 480
+
+
+
 
 

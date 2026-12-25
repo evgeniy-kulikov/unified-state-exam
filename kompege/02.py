@@ -260,7 +260,7 @@ def f2(x,y,w,z):
 for m1, m2, m3, m4 in product((0, 1), repeat=4):
     t = [(1, m1, 1, 1), (m2, 1, 0, 0), (m3, 0, 0, m4)]
     if len(set(t)) == 3:
-        for n in (0,1 ):
+        for n in (0, 1):
             for p in permutations('xywz'):
                 if [f1(**dict(zip(p, d))) for d in t] == [1, 1, 0] \
                         and [f2(**dict(zip(p, d))) for d in t] == [0, n, 0]:  # n = 1
@@ -440,7 +440,7 @@ for m1,m2,m3,m4,m5,m6,m7 in product((0,1), repeat=7):
 # 31499 Демоверсия 2027(Уровень: Базовый)
 from itertools import *
 def f(x,y,w,z):
-    # return ((x == (not y)) <= (not(w <= x))) or (not z)
+    # return ((x == (not y)) <= (not (w <= x))) or (not z)
     return not y != x or not x and w or not z
 
 for m1,m2,m3,m4,m5 in product((0,1), repeat=5):
@@ -449,3 +449,24 @@ for m1,m2,m3,m4,m5 in product((0,1), repeat=5):
          for p in permutations('xywz'):
              if [f(**dict(zip(p, d))) for d in t] == [0,0,0]:
                  print(''.join(p))  # yxzw
+
+
+
+""" Добавка """
+# https://stepik.org/lesson/991554/step/3?unit=999635
+# усложнение 13077 (Уровень: Средний)
+from itertools import *
+def f1(x, y, w, z):
+    return (not y or x) <= (w == z)
+
+def f2(x, y, w, z):
+    return (not y or x) == (z <= w)
+
+for m1, m2, m3, m4 in product((0, 1), repeat=4):
+    t = [(0, m1, 0, 0), (m2, 1, 1, m3), (m4, 0, 0, 0)]
+    if len(set(t)) == 3:
+        for a, b in product((0, 1), repeat=2):
+            for p in permutations('xywz'):
+                if ([f1(**dict(zip(p, d))) for d in t] == [0, 0, a]
+                        and [f2(**dict(zip(p, d))) for d in t] == [0, b, 0]):
+                    print(''.join(p))  # yzxw

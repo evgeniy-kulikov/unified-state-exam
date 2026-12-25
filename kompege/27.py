@@ -5,9 +5,9 @@ https://kompege.ru/task
 """
 
 """
-18031 18150 19257 20294 20911 20816
-21425 21599 21911 21929 21930 21931 21932 23384 23571 23766
-25441 25442 25443 25444 25445 25446 25447 25448 27591 27780 28776 29081 29357
+17882 18031 18150 19257 20294 20911 20816
+21425 21599 21911 21929 21930 21931 21932 23209 23384 23571 23766
+25364 25441 25442 25443 25444 25445 25446 25447 25448 27591 27780 28776 29081 29357
 31163 31371
 """
 
@@ -19,10 +19,47 @@ https://kompege.ru/task
 ✔️ course 233165
 17882 17916 
 18051 18314 18624 18625 18628 18676 18677 
-20816 21720 23209 23284 23571 
+20816 21720 23284 23571 
 """
 
 
+
+
+# 17882 Демоверсия 2025(Уровень: Базовый)
+from math import dist
+def get_clust(p:list):
+    bit = [i for i in data if dist(i, p) <= 1]
+    [data.remove(i) for i in bit]
+    next_bit = [get_clust(i) for i in bit]
+    [bit.extend(i) for i in next_bit]
+    return bit
+
+def get_center(ls:list):
+    res = []
+    for i in ls:
+        sm = sum(dist(i, k) for k in ls)
+        res.append((sm, i))
+    return min(res)[1]
+
+for w in 'AB':
+    f = open(f'27_{w}.txt')
+    data = [[*map(float, i.split())] for i in f]
+    # print(len(data))
+    clusters = []
+    while data:
+        p = data.pop()
+        clust = get_clust(p) + [p]
+        clusters.append(clust)
+    # [print(len(i)) for i in clusters]
+    # print(sum(len(i) for i in clusters))
+    center = [get_center(i) for i in clusters]
+    Px = sum(i[0] for i in center) / len(center)
+    Py = sum(i[1] for i in center) / len(center)
+    print(int(Px * 10_000), int(Py * 10_000))
+"""
+10738 30730
+37522 51277
+"""
 
 
 
@@ -227,9 +264,6 @@ for w in 'AB':
 """
 
 
-
-
-
 # 21425 Досрочная волна 2025 (Уровень: Базовый)
 from math import dist
 def centr(ls: list):
@@ -259,8 +293,8 @@ for s in 'AB':
     py = int((sum(i[1] for i in target) / len(target)) * 10_000)
     print(px, py)
 """
-167990 73043
-122627 29105
+26216 24182
+150891 63754
 """
 
 
@@ -541,45 +575,96 @@ for k in zip('AB', (1, 1)):
 
 
 
-# № 21932 (Уровень: Базовый)
+# 21932 (Уровень: Базовый)
 from math import dist
-def center(ls:list):
+def get_clast(p: list):
+    bit = [i for i in data if dist(p, i) < 2]
+    [data.remove(i) for i in bit]
+    next_bit = [get_clast(i) for i in bit]
+    [bit.extend(i) for i in next_bit]
+    return bit
+
+def get_center(cl: list):
     res = []
-    for p in ls:
-        sm = sum(dist(i, p) for i in ls)
+    for p in cl:
+        sm = sum(dist(p, i) for i in cl)
         res.append((sm, p))
     return min(res)[1]
 
-def getClust(p:list):
-    clust = [i for i in data if dist(p, i) < 2]
-    [data.remove(i) for i in clust]
-    nextClust = [getClust(i) for i in clust]
-    [clust.extend(i) for i in nextClust]
-    return clust
-
-A = [tuple(map(float, i.replace(',', '.').split())) for i in open('21932_27_A.txt')]
-B = [tuple(map(float, i.replace(',', '.').split())) for i in open('21932_27_B.txt')]
-# data = A[:]
-data = B[:]
-print(len(data))
-
-clusters = []
-while data:
-    p = data.pop()
-    clust = [p] + getClust(p)
-    print(len(clust))
-    clusters.append(clust)
-clusters.sort(key=len)
-print(sum(len(i) for i in clusters), 'total')
-
-P = [center(i) for i in clusters]
-Px = int(P[0][0] * 10_000)
-Py = int(P[-1][1] * 10_000)
-print(Px, Py)
+for w in 'AB':
+    f = open(f'21932_27_{w}.txt')
+    # next(f)
+    data = [[*map(float, i.replace(',', '.').split())] for i in f]
+    # print(len(data))
+    clasters = []
+    while data:
+        p = data.pop()
+        claster = get_clast(p) + [p]
+        if len(claster) > 1:
+            clasters.append(claster)
+    # print([len(i) for i in clasters])
+    # print(sum(len(i) for i in clasters))
+    clasters.sort(key=len)
+    centers = [get_center(i) for i in  clasters]
+    px = int(centers[0][0] * 10_000)
+    py = int(centers[-1][1] * 10_000)
+    print(px, py)
 """
 32865 70666
 144062 61170
 """
+
+
+
+
+# 23209 Основная волна 10.06.25(Уровень: Базовый)
+from math import dist
+def get_clust(p:list):
+    bit = [i for i in data if dist(i, p) <= 2]
+    [data.remove(i) for i in bit]
+    next_bit = [get_clust(i) for i in bit]
+    [bit.extend(i) for i in next_bit]
+    return bit
+
+def get_center(ls:list):
+    res = []
+    for i in ls:
+        sm = sum(dist(i, k) for k in ls)
+        res.append((sm, i))
+    return min(res)[1]
+
+for w in 'AB':
+    f = open(f'27_{w}.txt')
+    next(f)
+    data = [[*map(float, i.replace(',', '.').split())] for i in f]
+    # print(len(data))
+    clusters = []
+    while data:
+        p = data.pop()
+        clust = get_clust(p) + [p]
+        if len(clust) > 1:
+            clusters.append(clust)
+    # [print(len(i)) for i in clusters]
+    # print(sum(len(i) for i in clusters))
+    if w == 'A':
+        center = [get_center(i) for i in clusters]
+        px = max(i[0] for i in center) * 10_000
+        py = max(i[1] for i in center) * 10_000
+        print(int(px), int(py))
+    else:
+        clusters.sort(key=len)
+        clusters = [clusters[0]] + [clusters[-1]]
+        center = [get_center(i) for i in clusters]
+        px = abs(center[0][0] - center[1][0]) * 10_000
+        py = abs(center[0][1] - center[1][1]) * 10_000
+        print(int(px), int(py))
+"""
+69663 192156
+867 161306
+"""
+
+
+
 
 
 """ Взято на мой курс """
@@ -721,8 +806,53 @@ for w in 'AB':
 
 
 
+# 25364 ЕГКР 13.12.25(Уровень: Базовый)
+from math import dist
+def get_clust(p):
+    clust = [i for i in data if dist(p, i) < 2]
+    [data.remove(i) for i in clust]
+    next = [get_clust(i) for i in clust]
+    [clust.extend(i) for i in next]
+    return clust
 
-# № 25441
+def get_center(ls):
+    res = []
+    for p in ls:
+        sm = sum(dist(p, i) for i in ls)
+        res.append((sm, p))
+    return min(res)[1]
+
+for w in 'AB':
+    data = [[*map(float, i.replace(',', '.').split())] for i in open(f'25364_27_{w}.txt')]
+    # print(len(data))
+    clusters = []
+    while data:
+        p = data.pop()
+        clust = [p] + get_clust(p)
+        clusters.append(clust)
+    # [print(len(i)) for i in clusters]
+    # print(sum(len(i) for i in clusters), end='\n\n')
+    if w == 'A':
+        centers = [get_center(i) for i in clusters]
+        p1 = int(min(dist(i, (1, 1)) for i in centers) * 10_000)
+        p2 = int(max(dist(i, (1, 1)) for i in centers) * 10_000)
+        print(p1, p2)
+    else:
+        clusters.sort(key=len)
+        centers = [get_center(i) for i in clusters]
+        q1 = sum(dist(centers[-1], i) <= 1.2 for i in clusters[-1])
+        q2 = sum(dist(centers[-1], i) <= 0.75 for i in clusters[-1])
+        print(q1, q2)
+"""
+58605 128643
+358 203
+"""
+
+
+
+
+
+# 25441
 from math import dist
 def center(ls:list):
     res = []
